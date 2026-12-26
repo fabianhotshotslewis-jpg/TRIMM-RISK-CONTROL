@@ -45,7 +45,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px))
 .df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg)}.df .bad{margin-right:auto}
 .guide{padding:20px 22px}.guide h3{margin:22px 0 4px}.guide h3:first-child{margin-top:0}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1330;color:#fff;border-radius:10px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);z-index:5}#toast[hidden]{display:none}#toast button{background:#fff;color:#0d1330;border:0}
-.head{align-items:center}#psave{align-self:center;color:var(--soft)}.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.pf label{font-weight:600}.pf label>:is(input,select,textarea){font-weight:400;margin-top:4px}.pf textarea{field-sizing:content;min-height:76px}.pw{grid-column:1/-1}.pf h3{font-size:17px;margin-bottom:6px}.e8{display:block;color:var(--purple);font-size:15px;font-weight:600;margin-bottom:4px}.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;border-bottom:1px solid var(--line);padding:10px 0 14px;margin-bottom:10px}.prow label{font-size:15px}.prow button{justify-self:start}.pick{display:block}section>.kpi{margin-bottom:0}main a.btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:10px 18px}#plan .note,#plan .err{margin-bottom:28px}
+.head{align-items:center}#psave{align-self:center;color:var(--soft)}.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.pf label{font-weight:600}.pf label>:is(input,select,textarea){font-weight:400;margin-top:4px}.pf textarea{field-sizing:content;min-height:76px}.pw{grid-column:1/-1}.pf h3{font-size:17px;margin-bottom:6px}.e8{display:block;color:var(--purple);font-size:15px;font-weight:600;margin-bottom:4px}.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;border-bottom:1px solid var(--line);padding:10px 0 14px;margin-bottom:10px}.prow label{font-size:15px}.prow button{justify-self:start}.src{color:var(--soft);font-size:14px;grid-column:1/-1}.start{max-width:560px}.start label{display:block;font-weight:600}.start input{font-weight:400;margin:4px 0 14px}.pick{display:block}section>.kpi{margin-bottom:0}main a.btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:10px 18px}#plan .note,#plan .err{margin-bottom:28px}
 @media(max-width:1000px){#app{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:12px}.parts{display:flex;overflow-x:auto;position:static}.parts a{flex:none}.parts small{display:none}}
 @media(max-width:800px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:nth-child(3){padding-left:0}.flt{grid-template-columns:1fr 1fr}.flt input{grid-column:1/-1}.stack thead{display:none}.stack,.stack tbody{display:block}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack td.num{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
 @media(max-width:600px){.pf{grid-template-columns:minmax(0,1fr)}.kpi b{font-size:21px}.bar{grid-template-columns:minmax(0,1fr) 52px}.bar .trk{grid-column:1/-1;order:3;height:14px}.c2,.c3,.c4{grid-column:1/-1}.c2.t{grid-column:span 2}}
@@ -58,7 +58,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px))
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COLS=['projects','risks','materials','ledger','rework','plans'],D=Object.fromEntries(COLS.map(c=>[c,[]]));
 
-const AREAS={'Sub-structure':'SUB','Superstructure':'SUP','Technical':'TECH','Administration':'ADMIN','Logistics':'LOG'};
+const AREAS={'Sub-structure':'SUB','Superstructure':'SUP','Technical':'TECH','Administration':'ADMIN','Logistics':'LOG','General':'GEN'};
 const GUIDE={
  s:['Severity','How much does this failure hurt the project?',[[10,'Hazardous','Life safety risk, structural collapse, or total legal shutdown'],[8,'Major','Major rework, such as re-pouring a slab. Massive cost or time overrun'],[5,'Moderate','Significant delay (1 week or more), requires specialized repair'],[3,'Minor','Small rework needed. Does not affect structural integrity'],[1,'None','No noticeable effect. Aesthetic only']]],
  o:['Occurrence','How often does this specific cause happen?',[[10,'Certain','Happens on almost every project or phase'],[7,'High','Recurring issue with specific subcontractors or materials'],[4,'Occasional','Happens once or twice per project'],[2,'Low','Rarely seen in Grade One construction'],[1,'Remote','Unlikely to ever occur']]],
@@ -134,20 +134,23 @@ function draw(){const it=(k,t)=>`<a href="#${k}"${S.tab===k?' aria-current="page
  {const p=planProj();if(p&&PL.proj!==p){if(PL.dirty)planSave();planLoad(p)}else if(p&&!PL.dirty&&!PL.busy&&!$('#plan'))PL.v={...(by('plans',p)||{})}}
  if($('#list')&&['q','area','status','band'].includes(document.activeElement?.id)&&$('#list')){$('#list').innerHTML=V.list();return}
  if(planKeep()){planCounts();return}
- $('#main').innerHTML=!D.projects.length?none('Create your first project','Each project gets its own charter, management plans, registers and tracking.',add('projects','Add a project')):screen();planCounts()}
+ if(!D.projects.length&&$('#newname'))return;
+ $('#main').innerHTML=!D.projects.length?first0():screen();planCounts()}
 
 /* management plan: PMBOK 6 knowledge areas, with PMBOK 8 additions marked e8
    field: [key, label, type, {def, cols, e8, ph}]; type auto is filled from the program's own records */
 const HL=['High','Low'],ENG=['Unaware','Resistant','Neutral','Supportive','Leading'];
 const PLAN=[
 {id:'charter',t:'Project charter',doc:'Project charter',f:[
- ['client','Client','text'],['sponsor','Sponsor','text'],['pm','Project manager','text'],['location','Location','text'],['start','Start date','date'],['finish','Finish date','date'],['version','Plan version','text',{def:'1.0'}],
+ ['client','Client','text'],['sponsor','Sponsor','text'],['pm','Project manager','text'],['location','Location','text'],['start','Start date','date'],['finish','Finish date','date'],['approved','Approved budget (J$)','number'],['version','Plan version','text',{def:'1.0'}],
  ['purpose','Purpose and justification','area',{ph:'Why the project is being done'}],
  ['summary','High-level description','area',{ph:'What will be built, repaired or delivered'}],
  ['objectives','Objectives and success criteria','rows',{cols:[['a','Objective'],['b','How success is measured']]}],
- ['a:money','Summary budget','auto',{from:'the Cost part'}],
- ['a:miles','Summary milestones','auto',{from:'the Schedule part'}],
- ['a:toprisks','Overall project risk','auto',{from:'your risk register'}],
+ ['chReqs','High-level requirements','rows',{to:'Scope',cols:[['a','Requirement'],['b','Requested by']]}],
+ ['chDeliv','Key deliverables','rows',{to:'Scope and Cost',cols:[['a','Deliverable']]}],
+ ['chMiles','Summary milestones','rows',{to:'Schedule',cols:[['a','Milestone'],['b','Date','date']]}],
+ ['chRisks','High-level risks','rows',{to:'the risk register',cols:[['a','Risk'],['b','Area','select',Object.keys(AREAS)]]}],
+ ['chPeople','Key stakeholders','rows',{to:'Stakeholders and Communications',cols:[['a','Name or group'],['b','Role in the project']]}],
  ['assumptions','Assumptions','area'],['constraints','Constraints','area'],
  ['authority','Project manager’s authority','area',{def:'The project manager is authorised to plan and direct the work, assign the project team, issue instructions within the agreed scope, and commit project funds up to the approval limits in this plan. Anything beyond those limits goes to the sponsor.'}],
  ['exit','Conditions for closing or cancelling the project','area',{def:'The project closes when all deliverables are accepted, defects are cleared, final accounts are settled and records are handed over. The sponsor may stop the project if its purpose no longer applies, funding is withdrawn or the remaining risk is judged unacceptable.'}],
@@ -185,7 +188,7 @@ const PLAN=[
  ['costPlan','How cost will be managed','area',{def:'Costs are estimated by work package and carried in Jamaican dollars. The approved estimates plus contingency form the cost baseline. Commitments and payments are recorded against the same items.'}],
  ['budget','Cost estimate','rows',{cols:[['a','Cost item'],['b','Amount (J$)','number']]}],
  ['contPct','Contingency reserve (% of estimate)','number'],['mgmt','Management reserve (J$)','number'],
- ['a:money','Cost baseline and project budget','auto',{from:'the figures above'}],
+ ['a:money','Cost baseline and project budget','auto',{from:'the charter and the figures above'}],
  ['costControl','Cost control','area',{def:'Planned value, earned value and actual cost are compared at each reporting date. The cost and schedule performance indexes show whether the project is over budget or behind. Contingency is released only for identified risks, and the management reserve only with the sponsor’s approval.'}],
  ['varPct','Cost variance that triggers action (%)','number'],
  ['a:rework','Cost of poor quality to date','auto',{from:'your rework costs'}],
@@ -245,7 +248,7 @@ const REC={register:'risks',materials:'materials',ledger:'ledger',rework:'rework
 const PL={proj:'',v:{},dirty:false,busy:false,t:0,back:null};
 const planProj=()=>S.proj||(D.projects.length===1?D.projects[0].id:'');
 const val=(o,k)=>o[k]!==undefined?o[k]:PF[k]?.[3]?.def,pv=k=>val(PL.v,k);
-const blank=x=>x===undefined||x===null||x==='',full=r=>Object.values(r).some(x=>!blank(x));
+const blank=x=>x===undefined||x===null||x==='',full=r=>Object.entries(r).some(([k,x])=>k[0]!=='_'&&!blank(x));
 const rowsIn=(o,k)=>(val(o,k)||[]).filter(full),rowsOf=k=>rowsIn(PL.v,k);
 const has=k=>PF[k][2]==='rows'?rowsOf(k).length>0:!blank(pv(k));
 const whole=k=>PF[k][2]==='rows'?has(k)&&rowsOf(k).every(r=>PF[k][3].cols.every(c=>!blank(r[c[0]]))):has(k);
@@ -259,10 +262,8 @@ function stat(o){const B=rowsIn(o,'budget'),bac=B.reduce((t,r)=>t+(+r.b||0),0),e
  return{bac,ev,ac,done:bac?ev/bac:null,cpi:ac&&ev?ev/ac:null,time:used(o.start,o.finish),next:ms[0],chg:ok.reduce((t,c)=>t+(+c.d||0),0),chd:ok.reduce((t,c)=>t+(+c.e||0),0),nch:ok.length}}
 /* parts filled from the program's own records, as document blocks */
 const AUTO={
- 'a:money'(){const m=money();return m.e?[{t:['Item','Amount'],w:[3,2],r:[['Cost estimate',M(m.e)],[`Contingency reserve${pv('contPct')?` (${pv('contPct')}%)`:''}`,M(m.c)],['Cost baseline',M(m.b)],['Management reserve',M(m.m)],['Project budget',M(m.t)]],n:[1]}]:[{x:1}]},
- 'a:miles'(){const r=rowsOf('milestones');return r.length?[{t:['Milestone','Date'],w:[3,2],r:r.map(x=>[x.a,day(x.b)])}]:[{x:1}]},
- 'a:toprisks'(p){const r=D.risks.filter(r=>r.project===p&&r.status!=='Closed'&&now(r)!=null).sort((a,b)=>now(b)-now(a));return r.length?[{p:`${r.length} scored risks are open and ${r.filter(x=>now(x)>150).length} of them score above 150. The highest are:`},{t:['Risk','RPN','Response'],w:[4,1,5],r:r.slice(0,5).map(x=>[x.title,now(x),x.action]),n:[1]}]:[{x:1}]},
- 'a:base'(){const m=money();return[{t:['Baseline','Current position'],w:[1,3],r:[['Scope',rowsOf('wbs').length?`${rowsOf('wbs').length} work packages and ${rowsOf('deliverables').length} deliverables`:''],['Schedule',pv('start')&&pv('finish')?`${day(pv('start'))} to ${day(pv('finish'))}`:''],['Cost',m.e?M(m.b):'']]}]},
+ 'a:money'(){const m=money(),ap=blank(pv('approved'))?[]:[['Approved in the charter',M(pv('approved'))]];return m.e||ap.length?[{t:['Item','Amount'],w:[3,2],r:[...ap,['Cost estimate',M(m.e)],[`Contingency reserve${pv('contPct')?` (${pv('contPct')}%)`:''}`,M(m.c)],['Cost baseline',M(m.b)],['Management reserve',M(m.m)],['Project budget',M(m.t)]],n:[1]}]:[{x:1}]},
+ 'a:base'(){const m=money();return[{t:['Baseline','Current position'],w:[1,3],r:[['Scope',rowsOf('wbs').length?`Work packages: ${rowsOf('wbs').length}. Deliverables: ${rowsOf('deliverables').length}.`:''],['Schedule',pv('start')&&pv('finish')?`${day(pv('start'))} to ${day(pv('finish'))}`:''],['Cost',m.e?M(m.b):'']]}]},
  'a:orders'(p){const r=mats(p);return r.length?[{t:['Material','Order by','Needed on site'],w:[3,2,2],r:r.map(([m,x])=>[m.name,day(x.by),day(m.need)])}]:[{p:'No materials are recorded for this project.'}]},
  'a:rework'(p){const r=D.rework.filter(x=>x.project===p),c=x=>(+x.labour||0)+(+x.material||0);return r.length?[{t:['Incident','Cause','Cost'],w:[3,4,2],r:[...r.map(x=>[x.incident,x.cause,M(c(x))]),['Total',' ',M(r.reduce((t,x)=>t+c(x),0))]],n:[2]}]:[{p:'No rework has been recorded.'}]},
  'a:holds'(p){const r=D.risks.filter(r=>r.project===p&&!['Administration','Logistics'].includes(r.area)&&r.action);return r.length?[{t:['Ref','Failure to prevent','Check or action required','Responsible'],w:[1.2,3,4,1.8],r:r.map(x=>[x.code,x.title,x.action,x.owner])}]:[{p:'No preventive checks are recorded in the risk register.'}]},
@@ -273,24 +274,42 @@ const AUTO={
  'a:strategy'(){const r=rowsOf('people');return r.length?[{t:['Stakeholder','Power','Interest','Strategy','Engagement now','Engagement needed'],w:[3,1.2,1.3,2,2,2],r:r.map(x=>[x.a,x.c,x.d,strat(x),x.e,x.f])}]:[{x:1}]},
  'a:map'(){return[{p:'The ten knowledge areas of the PMBOK Guide, 6th edition, form the structure of this plan. The 8th edition arranges the same work into seven performance domains, and its additions are marked where they appear.'},{t:['6th edition knowledge area','Closest 8th edition domain or principle'],w:[1,1],r:[['Integration','Governance'],['Scope','Scope'],['Schedule','Schedule'],['Cost','Finance'],['Quality','Embed quality (principle)'],['Resources','Resources'],['Communications','Mainly Stakeholders'],['Risk','Risk'],['Procurement','Spread across the domains'],['Stakeholders','Stakeholders']]}]}};
 const mats=p=>D.materials.filter(m=>m.project===p).map(m=>[m,mat(m)]).sort((a,b)=>(a[1].by||'9').localeCompare(b[1].by||'9'));
+/* the charter flows into the other areas. Linked rows carry _src and follow the charter until they are changed by hand */
+function flow(){const v=PL.v,off=new Set(v._off||[]),R=k=>(v[k]||[]).filter(r=>r._id&&full(r)),nm=(k,o)=>blank(v[k])?[]:[{_id:k,...o(v[k])}];
+ const link=(k,src,map)=>{let T=[...(pv(k)||[])].filter(full);const want=new Map(src.map((r,i)=>[r._id,map(r,i)]));
+  T=T.filter(t=>!t._src||want.has(t._src)||Object.keys(t).some(c=>c[0]!=='_'&&!blank(t[c])&&t[c]!==t._sv?.[c]));
+  for(const[id,m]of want){const t=T.find(t=>t._src===id);if(t){const n={...t,_sv:m};for(const c in m)if(blank(t[c])||t[c]===t._sv?.[c])n[c]=m[c];T[T.indexOf(t)]=n}else if(!off.has(k+':'+id))T.push({...m,_src:id,_sv:m})}
+  if(T.length||v[k])PL.v={...PL.v,[k]:T}};
+ const D1=R('chDeliv').filter(r=>r.a);
+ link('reqs',R('chReqs'),r=>({a:r.a,b:r.b}));link('deliverables',D1,r=>({a:r.a}));link('wbs',D1,(r,i)=>({a:String(i+1),b:r.a}));link('budget',D1,r=>({a:r.a}));
+ link('milestones',[...R('chMiles'),...nm('finish',x=>({a:'Project completion',b:x}))],r=>({a:r.a,b:r.b}));
+ link('people',[...nm('client',x=>({a:x,b:'Client'})),...nm('sponsor',x=>({a:x,b:'Sponsor'})),...R('chPeople')],r=>({a:r.a,b:r.b}));
+ const ro=[...nm('sponsor',x=>({a:x,b:'Sponsor'})),...nm('pm',x=>({a:x,b:'Project manager'}))];
+ link('team',ro,r=>({a:r.b,b:r.a}));link('approvals',ro,r=>({a:r.a,b:r.b}));
+ if(blank(PL.v.statement)||PL.v.statement===PL.v._st)PL.v={...PL.v,statement:PL.v.summary||'',_st:PL.v.summary||''}}
+async function flowRisks(o){const made=[];for(const r of o.chRisks||[]){if(!r._id||blank(r.a))continue;const id=o.project+'-'+r._id,x=by('risks',id),area=r.b||'General';
+  if(x){if(x.title===x.chT&&x.title!==r.a||x.area===x.chA&&x.area!==area){const n={...x};if(x.title===x.chT)n.title=r.a;if(x.area===x.chA){n.area=area;n.code=nextCode(o.project,area,id)}n.chT=r.a;n.chA=area;await save('risks',n)}}
+  else if(!r._r){await save('risks',{id,project:o.project,code:nextCode(o.project,area),area,step:'',title:r.a,s:null,o:null,d:null,action:'',rs:null,ro:null,rd:null,owner:'',status:'Open',updated:today(),check:false,note:'From the project charter.',chT:r.a,chA:area});made.push(r._id)}}
+ if(made.length&&PL.proj===o.project){PL.v={...PL.v,chRisks:(PL.v.chRisks||[]).map(r=>made.includes(r._id)?{...r,_r:1}:r)};PL.dirty=true;planSoon(300)}}
+const nextCode=(p,area,skip)=>{const x=AREAS[area]||area.replace(/[^a-z]/gi,'').slice(0,4).toUpperCase()||'RISK';return x+' '+(1+Math.max(0,...D.risks.filter(r=>r.project===p&&r.id!==skip&&r.code?.startsWith(x+' ')).map(r=>+r.code.slice(x.length+1)||0)))};
 /* saving */
 function planLoad(p){PL.proj=p;const b=PL.back;PL.back=null;PL.v=b?.project===p?b:{...(by('plans',p)||{})};PL.dirty=b?.project===p;if(PL.dirty)planSoon(500)}
 const planSoon=ms=>{clearTimeout(PL.t);PL.t=setTimeout(planSave,ms)},pmsg=t=>{const q=$('#psave');if(q)q.textContent=t};
 async function planSave(){clearTimeout(PL.t);if(!PL.dirty)return;if(PL.busy)return planSoon(300);const o=JSON.parse(JSON.stringify({...PL.v,id:PL.proj,project:PL.proj}));PL.busy=true;PL.dirty=false;pmsg('Saving…');
- try{await save('plans',o);if(!PL.dirty)pmsg('Saved')}catch{if(o.project===PL.proj)PL.dirty=true;pmsg('Not saved yet')}PL.busy=false}
-const touch=()=>{PL.dirty=true;pmsg('Saving…');planSoon(700);planCounts()};
+ try{await save('plans',o);await flowRisks(o);if(!PL.dirty)pmsg('Saved')}catch{if(o.project===PL.proj)PL.dirty=true;pmsg('Not saved yet')}PL.busy=false}
+const touch=()=>{if(S.tab==='charter'){flow();const e=$('#pr-approvals');if(e&&!e.contains(document.activeElement))e.innerHTML=prows('approvals')}PL.dirty=true;pmsg('Saving…');planSoon(700);planCounts()};
 function planCounts(){const p=planProj();for(const s of PLAN){const e=$('#pc-'+s.id);if(e)e.textContent=p&&PL.proj===p?`${doneOf(s)}/${asks(s).length}`:''}const e=$('#perr');if(e)e.hidden=!(pv('start')&&pv('finish')&&pv('finish')<pv('start'));for(const c of document.querySelectorAll('[data-calc]')){const[k,i]=c.dataset.calc.split(':');c.innerHTML=CALC[k](i)}}
 const planKey=()=>planProj()+'/'+S.tab+'/'+S.sub;
 const norm=o=>JSON.stringify(Object.entries(o).filter(e=>e[0]!=='id'&&e[0]!=='project').sort());
 function planKeep(){const el=$('#plan');if(!el||el.dataset.key!==planKey())return false;if(PL.dirty||PL.busy||el.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))return true;if(norm(by('plans',PL.proj)||{})===norm(PL.v))return true;planLoad(PL.proj);return false}
 /* plan and tracking screens */
 const pin=(id,t,v,attr,x={})=>t==='select'?`<select id="${id}" ${attr}><option value=""></option>${x.o.map(a=>`<option${a===v?' selected':''}>${esc(a)}</option>`).join('')}</select>`:t==='area'?`<textarea id="${id}" ${attr} rows="3" placeholder="${esc(x.ph||'')}">${esc(v)}</textarea>`:`<input id="${id}" ${attr} type="${t||'text'}"${t==='number'?' step="any" inputmode="decimal"':''} value="${esc(v)}">`;
-const pmark=x=>x?.e8?`<span class="e8">PMBOK 8: ${esc(x.e8)}</span>`:'';
-const prows=k=>{const c=PF[k][3].cols,R=pv(k)||[];return R.map((r,i)=>`<div class="prow">${c.map(([a,l,t,o])=>`<label>${l}${pin(`p-${k}-${i}-${a}`,t,r[a]??'',`data-pr="${k}" data-i="${i}" data-c="${a}"`,{o})}</label>`).join('')}<button class="bad" data-prm="${k}" data-i="${i}" aria-label="Remove row ${i+1}">Remove</button></div>`).join('')+`<button data-padd="${k}">Add a row</button>`};
+const pmark=x=>(x?.e8?`<span class="e8">PMBOK 8: ${esc(x.e8)}</span>`:'')+(x?.to?`<p class="src">Carries into ${x.to}</p>`:'');
+const prows=k=>{const c=PF[k][3].cols,R=pv(k)||[];return R.map((r,i)=>`<div class="prow">${r._src?'<p class="src">From the charter</p>':''}${c.map(([a,l,t,o])=>`<label>${l}${pin(`p-${k}-${i}-${a}`,t,r[a]??'',`data-pr="${k}" data-i="${i}" data-c="${a}"`,{o})}</label>`).join('')}<button class="bad" data-prm="${k}" data-i="${i}" aria-label="Remove row ${i+1}">Remove</button></div>`).join('')+`<button data-padd="${k}">Add a row</button>`};
 const wrap=(h,b)=>h+`<div id="plan" data-key="${esc(planKey())}">${b}</div>`;
 const exp=w=>`<span id="psave" role="status"></span><button data-word="${w}" data-as="pdf">Export PDF</button><button data-word="${w}" data-as="docx">Export Word</button>`;
 const part=()=>PLAN.find(x=>x.id===S.tab);
-V.plan=()=>{const s=part(),p=planProj();return wrap(head(s.doc,esc(pname(p)),exp(s.id)),`<p id="perr" class="err" hidden>The finish date is before the start date.</p><div class="pf">${s.f.map(([k,l,t,x={}])=>t==='auto'?`<div class="pw"><h3>${l}</h3><p class="note">Filled in from ${x.from}.</p></div>`:t==='rows'?`<div class="pw"><h3>${l}</h3>${pmark(x)}<div id="pr-${k}">${prows(k)}</div></div>`:`<label class="${t==='area'?'pw':''}"><span>${l}</span>${pmark(x)}${pin('p-'+k,t,pv(k)??'',`data-p="${k}"`,x)}</label>`).join('')}</div>`)};
+V.plan=()=>{const s=part(),p=planProj();return wrap(head(s.doc,esc(pname(p)),exp(s.id)),`<p id="perr" class="err" hidden>The finish date is before the start date.</p><div class="pf">${s.id==='charter'?`<label class="pw"><span>Project name</span><input id="p-name" value="${esc(pname(p))}" data-pname></label>`:''}${s.f.map(([k,l,t,x={}])=>t==='auto'?`<div class="pw"><h3>${l}</h3><p class="note">Filled in from ${x.from}.</p></div>`:t==='rows'?`<div class="pw"><h3>${l}</h3>${pmark(x)}<div id="pr-${k}">${prows(k)}</div></div>`:`<label class="${t==='area'?'pw':''}"><span>${l}</span>${pmark(x)}${pin('p-'+k,t,pv(k)??'',`data-p="${k}"`,x)}</label>`).join('')}</div>`)};
 const cell=(k,i,c,t,o)=>pin(`p-${k}-${i}-${c}`,t,pv(k)[i][c]??'',`data-pr="${k}" data-i="${i}" data-c="${c}" aria-label="${esc(pv(k)[i].a||pv(k)[i].b||'Row')}"`,{o});
 const calc=(k,i='')=>`<span data-calc="${k}:${i}"></span>`;
 const grid=(k,h,f)=>{const R=(pv(k)||[]).map((r,i)=>full(r)?`<tr>${f(r,i).map(c=>`<td>${c}</td>`).join('')}</tr>`:'').filter(Boolean);return R.length?tbl(h,R):`<p class="note">Nothing to track yet. Fill in “${PF[k][1]}” on the Plan page of this area.</p>`};
@@ -314,6 +333,10 @@ const TRACK={
  stake:()=>['Stakeholder engagement','',`<section>${grid('people',['Stakeholder','Strategy','Engagement now','Engagement needed','Position'],(r,i)=>[esc(r.a),strat(r),cell('people',i,'e','select',ENG),cell('people',i,'f','select',ENG),calc('gap',i)])}</section>`]};
 V.track=()=>{const[t,b,c]=TRACK[S.tab]();return wrap(head(t,esc(pname(planProj())),`<span id="psave" role="status"></span>${b}`),c)};
 V.document=()=>{const n=PLAN.reduce((t,s)=>t+asks(s).length,0),d=PLAN.reduce((t,s)=>t+doneOf(s),0);return head('Project management document',`${esc(pname(planProj()))}: ${d} of ${n} answers complete`,`<button class="go" data-word="all" data-as="pdf">Export PDF</button><button data-word="all" data-as="docx">Export Word</button>`)+tbl(['Part','Complete','Still needed'],PLAN.map(s=>`<tr><td><a href="#${s.id}${SUB[s.id]?'-plan':''}">${s.doc}</a></td><td>${doneOf(s)} of ${asks(s).length}</td><td>${esc(asks(s).filter(f=>!whole(f[0])).map(f=>f[1]).join(', '))||'Nothing'}</td></tr>`))};
+const first0=()=>S.tab==='charter'?head('Project charter','')+`<form class="start" id="startform"><label>Project name<input id="newname" autocomplete="off" required></label><button class="go">Start the charter</button></form>`:none('Start with the project charter','Every other area fills in from it.','<a class="btn" href="#charter">Open the charter</a>');
+const choose=id=>{S.proj=id;try{localStorage.setItem('meridian-project',id)}catch{}};
+$('#main').addEventListener('change',async e=>{if(!('pname'in e.target.dataset))return;const o=by('projects',PL.proj),n=e.target.value.trim();if(!n){e.target.value=o.name;return}if(n!==o.name)try{await save('projects',{...o,name:n});draw()}catch{}});
+$('#main').addEventListener('submit',async e=>{if(e.target.id!=='startform')return;e.preventDefault();e.stopPropagation();const n=$('#newname').value.trim();if(!n)return $('#newname').focus();const b=e.target.querySelector('button');b.disabled=true;try{const id=uid();choose(id);await save('projects',{id,name:n});$('#newname')?.closest('form').remove();draw();$('#p-client')?.focus()}catch{b.disabled=false}});
 function screen(){const sb=SUB[S.tab],rec=REC[S.sub];
  const subs=sb?`<div class="subs" role="navigation" aria-label="Pages in this area">${sb.map(([k,t])=>`<a href="#${S.tab}-${k}"${k===S.sub?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';
  if(S.tab==='dashboard')return V.dashboard();if(rec)return subs+V[rec]();
@@ -325,16 +348,16 @@ $('#main').addEventListener('change',e=>{if(e.target.dataset.p||e.target.dataset
 document.addEventListener('visibilitychange',()=>{if(document.hidden)planSave()});
 const setPlan=(k,v)=>{PL.v={...PL.v,[k]:v};if($('#plan'))$('#main').innerHTML=screen();touch()};
 $('#main').addEventListener('click',e=>{const t=e.target.closest('[data-pick],[data-padd],[data-prm],[data-word],[data-base]');if(!t)return;const d=t.dataset,pr=PL.proj;
- if(d.pick){S.proj=d.pick;draw()}
- else if(d.padd){const R=[...(pv(d.padd)||[]),{}];PL.v={...PL.v,[d.padd]:R};$('#pr-'+d.padd).innerHTML=prows(d.padd);$(`#p-${d.padd}-${R.length-1}-a`).focus();touch()}
- else if(d.prm){const k=d.prm,old=pv(k);setPlan(k,old.filter((_,i)=>i!==+d.i));if(full(old[d.i]))toast('Row removed',async()=>{if(PL.proj===pr)setPlan(k,old)})}
+ if(d.pick){choose(d.pick);draw()}
+ else if(d.padd){const R=[...(pv(d.padd)||[]),{_id:uid()}];PL.v={...PL.v,[d.padd]:R};$('#pr-'+d.padd).innerHTML=prows(d.padd);$(`#p-${d.padd}-${R.length-1}-a`).focus();touch()}
+ else if(d.prm){const k=d.prm,old=pv(k);const gone=old[d.i],o0=PL.v._off;if(gone._src)PL.v={...PL.v,_off:[...(o0||[]),k+':'+gone._src]};setPlan(k,old.filter((_,i)=>i!==+d.i));if(full(gone))toast('Row removed',async()=>{if(PL.proj===pr){PL.v={...PL.v,_off:o0||[]};setPlan(k,old)}})}
  else if('base'in d){const old=PL.v.baseline??null;setPlan('baseline',{date:today(),finish:pv('finish')||'',cost:money().b,miles:Object.fromEntries(rowsOf('milestones').filter(m=>m.a&&m.b).map(m=>[m.a,m.b]))});toast('Baseline set',async()=>{if(PL.proj===pr)setPlan('baseline',old)})}
  else if(d.word)word(d.word,d.as)});
 /* the document, as blocks used by both the PDF and the Word writers */
 function partBlocks(s,no,p){let i=0;const B=[],facts=[];
- for(const[k,l,t]of s.f)if(s.id==='charter'&&['text','date'].includes(t)&&k!=='version')facts.push([l,t==='date'?day(pv(k)):pv(k)??'']);
+ for(const[k,l,t]of s.f)if(s.id==='charter'&&['text','date','number'].includes(t)&&k!=='version')facts.push([l,t==='date'?day(pv(k)):t==='number'&&has(k)?M(pv(k)):pv(k)??'']);
  if(facts.length)B.push({t:['Project',pname(p)],w:[1,2],r:facts});
- for(const[k,l,t,x={}]of s.f){if(s.id==='charter'&&['text','date'].includes(t)||['contPct','mgmt'].includes(k))continue;
+ for(const[k,l,t,x={}]of s.f){if(s.id==='charter'&&['text','date','number'].includes(t)||['contPct','mgmt'].includes(k))continue;
   i++;B.push({h2:`${no}.${i} ${l}`});if(x.e8)B.push({ed:'Added from PMBOK 8: '+x.e8});
   if(t==='auto')B.push(...AUTO[k](p));
   else if(k==='approvals')B.push({sign:signers()});
@@ -447,8 +470,8 @@ async function submit(){const{kind,id}=S.form,v=read(),miss=F[kind].f(v).find(f=
  if(kind==='ledger'){if(v.kind!=='work'&&!v.materialId&&!v.item||!v.materialId&&!v.item)return er('Choose a material or type the item.');if(v.materialId&&by('materials',v.materialId)?.project!==v.project)v.materialId=''}
  if(kind==='rework'&&v.end&&v.start&&v.end<v.start)return er('The end date is before the start date.');
  if(kind==='rework'&&v.riskId&&by('risks',v.riskId)?.project!==v.project)v.riskId='';
- if(kind==='risks'){v.updated=today();v.check=false;if(!v.code){const p=AREAS[v.area]||v.area.replace(/[^a-z]/gi,'').slice(0,4).toUpperCase()||'RISK';v.code=p+' '+(1+Math.max(0,...D.risks.filter(r=>r.project===v.project&&r.code?.startsWith(p+' ')).map(r=>+r.code.slice(p.length+1)||0)))}}
- v.id=id||uid();const b=$('#frm .go');b.disabled=true;try{await save(kind,v);if(kind==='projects'&&!id)S.proj=v.id;if(kind==='risks'&&!id)S.q=S.area=S.status=S.band='';shut();draw();toast('Saved')}catch{b.disabled=false;er('Not saved. Your entries are still here, so try again.')}}
+ if(kind==='risks'){v.updated=today();v.check=false;if(!v.code)v.code=nextCode(v.project,v.area)}
+ v.id=id||uid();const b=$('#frm .go');b.disabled=true;try{await save(kind,v);const fresh=kind==='projects'&&!id;if(fresh){choose(v.id);if($('#newname'))$('#newname').closest('form').remove()}if(kind==='risks'&&!id)S.q=S.area=S.status=S.band='';shut();draw();if(fresh)location.hash='charter';toast('Saved')}catch{b.disabled=false;er('Not saved. Your entries are still here, so try again.')}}
 async function remove(){const{kind,id}=S.form,o={...by(kind,id)};
  if(kind==='projects'){const k=COLS.slice(1).flatMap(c=>D[c].filter(x=>x.project===id).map(x=>[c,x.id]));return ask('Delete '+o.name+'?',`This also deletes its ${k.length} records. It cannot be undone.`,'Delete project',async()=>{$('#yes').disabled=true;try{for(const[c,i]of k)await del(c,i);await del('projects',id);S.proj='';toast('Project deleted')}catch{}shut();draw()})}
  try{await del(kind,id);shut();draw();toast('Deleted',()=>save(kind,o))}catch{shut()}}
@@ -469,11 +492,11 @@ $('#dlg').addEventListener('cancel',()=>S.form=null);
 $('#dlg').addEventListener('input',e=>{if('score'in e.target.dataset){e.target.nextElementSibling.textContent=means(e.target.name,e.target.value);live()}});
 $('#dlg').addEventListener('change',e=>{if(e.target.name==='project'&&['ledger','rework'].includes(S.form?.kind))form(S.form.kind,S.form.id,read())});
 $('#main').addEventListener('input',e=>{if(['q','area','status','band'].includes(e.target.id)){S[e.target.id]=e.target.value;$('#list').innerHTML=V.list()}});
-$('#proj').onchange=e=>{S.proj=e.target.value;S.area='';draw()};$('#projEdit').onclick=projects;
+$('#proj').onchange=e=>{choose(e.target.value);S.area='';draw()};$('#projEdit').onclick=projects;
 $('#toast button').onclick=()=>{const u=undo;$('#toast').hidden=true;u?.().then(draw,()=>{})};
 const OLD={risks:'risk-register',materials:'procure-materials',ledger:'procure-ledger',rework:'quality-rework',plan:'charter'};
 const route=()=>{if(PL.dirty)planSave();const h=location.hash.slice(1),[a,b]=(OLD[h]||h).split('-');S.tab=['dashboard','document'].includes(a)||PLAN.some(x=>x.id===a)?a:'dashboard';const sb=SUB[S.tab];S.sub=sb?(sb.some(x=>x[0]===b)?b:sb[0][0]):'';if($('#list'))$('#main').innerHTML='';if(ready)scrollTo(0,0);draw();$('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})};addEventListener('hashchange',route);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,form:S.form&&$('#frm')?{...S.form,vals:read()}:null,back:PL.dirty?{...PL.v,project:PL.proj}:null}));
-const start=d=>{const f=d?.form;if(d){Object.assign(S,d,{form:null});PL.back=d.back||null}route();open().catch(()=>say('Your records could not be opened. Reopen the page to try again.'));if(f){const w=setInterval(()=>{if(ready){clearInterval(w);form(f.kind,f.id,f.vals)}},200)}};
+const start=d=>{const f=d?.form;try{S.proj=localStorage.getItem('meridian-project')||''}catch{}if(d){Object.assign(S,d,{form:null});PL.back=d.back||null}route();open().catch(()=>say('Your records could not be opened. Reopen the page to try again.'));if(f){const w=setInterval(()=>{if(ready){clearInterval(w);form(f.kind,f.id,f.vals)}},200)}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
