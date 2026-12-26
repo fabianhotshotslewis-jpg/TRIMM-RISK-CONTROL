@@ -19,14 +19,14 @@ jobs:
           npm run dist
       - uses: actions/upload-artifact@v4
         with:
-          name: MERIDIAN-windows
+          name: VERTTEX-windows
           path: |
             desktop/dist/*.exe
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: win-${{ github.run_number }}
-          name: MERIDIAN Windows build ${{ github.run_number }}
+          name: VERTTEX Windows build ${{ github.run_number }}
           files: |
-            desktop/dist/Project-Meridian-Setup.exe
-            desktop/dist/Project-Meridian-portable.exe
+            desktop/dist/Verttex-Setup.exe
+            desktop/dist/Verttex-portable.exe

@@ -1,10 +1,10 @@
 {
-  "name": "meridian-desktop",
-  "productName": "PROJECT MERIDIAN",
+  "name": "verttex-desktop",
+  "productName": "VERTTEX",
   "version": "1.0.0",
-  "description": "MERIDIAN project management, Windows desktop app",
+  "description": "VERTTEX project management, Windows desktop app",
   "main": "main.js",
-  "author": "PROJECT MERIDIAN",
+  "author": "VERTTEX",
   "scripts": {
     "prepare-app": "node prepare.js",
     "start": "npm run prepare-app && electron .",
@@ -16,7 +16,7 @@
   },
   "build": {
     "appId": "com.meridian.projects",
-    "productName": "PROJECT MERIDIAN",
+    "productName": "VERTTEX",
     "files": ["main.js", "preload.js", "records.js", "updater.js", "app/**/*"],
     "directories": { "output": "dist" },
     "win": {
@@ -26,7 +26,7 @@
         { "target": "portable", "arch": ["x64"] }
       ]
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "Project-Meridian-Setup.exe" },
-    "portable": { "artifactName": "Project-Meridian-portable.exe" }
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "Verttex-Setup.exe" },
+    "portable": { "artifactName": "Verttex-portable.exe" }
   }
 }
