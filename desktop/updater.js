@@ -26,7 +26,7 @@ function pickPage(userData, bundledDir) {
 }
 
 function looksValid(text) {
-  return text.length > 20000 && text.includes('TRIMM risk control') && text.trim().toLowerCase().startsWith('<!doctype html') && text.includes('</html>');
+  return text.length > 20000 && text.includes('MERIDIAN') && text.trim().toLowerCase().startsWith('<!doctype html') && text.includes('</html>');
 }
 
 // Download the newest html; resolves { updated: bool, hash } and never throws.

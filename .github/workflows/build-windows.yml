@@ -19,14 +19,14 @@ jobs:
           npm run dist
       - uses: actions/upload-artifact@v4
         with:
-          name: TRIMM-windows
+          name: MERIDIAN-windows
           path: |
             desktop/dist/*.exe
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: win-${{ github.run_number }}
-          name: TRIMM Windows build ${{ github.run_number }}
+          name: MERIDIAN Windows build ${{ github.run_number }}
           files: |
-            desktop/dist/TRIMM-Setup.exe
-            desktop/dist/TRIMM-portable.exe
+            desktop/dist/MERIDIAN-Setup.exe
+            desktop/dist/MERIDIAN-portable.exe
