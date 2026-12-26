@@ -4,7 +4,8 @@ const { pathToFileURL } = require('url');
 const records = require('./records');
 const updater = require('./updater');
 
-if (process.env.MERIDIAN_DATA) app.setPath('userData', process.env.MERIDIAN_DATA);
+// fixed folder, so records survive a change of product name
+app.setPath('userData', process.env.MERIDIAN_DATA || path.join(app.getPath('appData'), 'MERIDIAN'));
 const single = app.requestSingleInstanceLock();
 if (!single) app.quit();
 
@@ -16,7 +17,7 @@ const folder = () => process.env.MERIDIAN_DATA ? path.join(process.env.MERIDIAN_
 function openPage() { current = updater.pickPage(app.getPath('userData'), bundled); win.loadFile(current.file); }
 function createWindow() {
   win = new BrowserWindow({
-    width: 1400, height: 900, minWidth: 700, minHeight: 600, backgroundColor: '#ffffff', title: 'MERIDIAN',
+    width: 1400, height: 900, minWidth: 700, minHeight: 600, backgroundColor: '#ffffff', title: 'PROJECT MERIDIAN',
     icon: path.join(bundled, 'icons', 'icon-256.png'),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, preload: path.join(__dirname, 'preload.js') }
   });
@@ -29,7 +30,7 @@ function createWindow() {
 ipcMain.handle('records:load', () => records.load(file(), path.join(bundled, 'starter.json'), folder()));
 ipcMain.handle('records:save', (e, data) => records.save(file(), folder(), data));
 ipcMain.handle('records:restore', async () => {
-  const r = await dialog.showOpenDialog(win, { title: 'Choose a MERIDIAN backup', defaultPath: folder(), filters: [{ name: 'MERIDIAN backup', extensions: ['json'] }], properties: ['openFile'] });
+  const r = await dialog.showOpenDialog(win, { title: 'Choose a PROJECT MERIDIAN backup', defaultPath: folder(), filters: [{ name: 'MERIDIAN backup', extensions: ['json'] }], properties: ['openFile'] });
   if (r.canceled || !r.filePaths[0]) return { canceled: true };
   try { return { data: records.parse(r.filePaths[0]) }; } catch (err) { return { error: true }; }
 });
@@ -40,8 +41,8 @@ async function runUpdateCheck() {
   if (!res.updated || res.hash === prompted || win.isDestroyed()) return;
   prompted = res.hash;
   const r = await dialog.showMessageBox(win, {
-    type: 'info', buttons: ['Reload now', 'Later'], defaultId: 0, cancelId: 1, title: 'MERIDIAN update',
-    message: 'A new version of MERIDIAN has been downloaded.',
+    type: 'info', buttons: ['Reload now', 'Later'], defaultId: 0, cancelId: 1, title: 'PROJECT MERIDIAN update',
+    message: 'A new version of PROJECT MERIDIAN has been downloaded.',
     detail: 'Your records are saved and will still be here. Choose Later to keep working; the new version opens next time you start the app.'
   });
   if (r.response === 0 && !win.isDestroyed()) openPage();

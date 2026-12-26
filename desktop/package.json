@@ -1,10 +1,10 @@
 {
   "name": "meridian-desktop",
-  "productName": "MERIDIAN",
+  "productName": "PROJECT MERIDIAN",
   "version": "1.0.0",
   "description": "MERIDIAN project management, Windows desktop app",
   "main": "main.js",
-  "author": "MERIDIAN",
+  "author": "PROJECT MERIDIAN",
   "scripts": {
     "prepare-app": "node prepare.js",
     "start": "npm run prepare-app && electron .",
@@ -16,7 +16,7 @@
   },
   "build": {
     "appId": "com.meridian.projects",
-    "productName": "MERIDIAN",
+    "productName": "PROJECT MERIDIAN",
     "files": ["main.js", "preload.js", "records.js", "updater.js", "app/**/*"],
     "directories": { "output": "dist" },
     "win": {
@@ -26,7 +26,7 @@
         { "target": "portable", "arch": ["x64"] }
       ]
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "MERIDIAN-Setup.exe" },
-    "portable": { "artifactName": "MERIDIAN-portable.exe" }
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "Project-Meridian-Setup.exe" },
+    "portable": { "artifactName": "Project-Meridian-portable.exe" }
   }
 }

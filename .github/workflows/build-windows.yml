@@ -28,5 +28,5 @@ jobs:
           tag_name: win-${{ github.run_number }}
           name: MERIDIAN Windows build ${{ github.run_number }}
           files: |
-            desktop/dist/MERIDIAN-Setup.exe
-            desktop/dist/MERIDIAN-portable.exe
+            desktop/dist/Project-Meridian-Setup.exe
+            desktop/dist/Project-Meridian-portable.exe
