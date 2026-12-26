@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIMM risk control</title>
+<meta name="claude:search" content="A construction risk and materials control program combining an FMEA risk register with a technical-risk integration matrix. People score risks by severity, occurrence and detection, track revised scores, plan materials, keep a site ledger and record rework costs. White pages with a navy header and purple accents. Also called an RPN tracker, risk register, MRP and cost of poor quality log.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1020);--panel:light-dark(#f3f0f8,#181d33);--ink:light-dark(#0d1330,#eef0fa);--soft:light-dark(#4a5070,#b4bad4);--line:light-dark(#d5d3e2,#343b5c);--navy:light-dark(#002060,#0a1740);--purple:light-dark(#7030a0,#c79bea);--btn:#7030a0;--red:light-dark(#c8102e,#ff6b7d);--amber:light-dark(#9a5b00,#ffbd4a);--green:light-dark(#0b7a3b,#4fd58a);--rf:#d3132f;--af:#ffb000;--gf:#169a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h2{font-size:22px;font-weight:700;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:600}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff}button.bad{color:var(--red)}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 11px}
+:focus-visible{outline:3px solid var(--af);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--navy);color:#fff}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:14px}.brand{font-weight:800;font-size:22px;margin-right:auto}
+.top select{width:auto;max-width:min(340px,60vw);background:#fff;color:#0d1330;border:0;font-weight:600}.top button{background:transparent;color:#fff;border-color:#8b9ac8}
+nav{display:flex;overflow-x:auto;gap:4px}nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:8px 8px 0 0}nav a[aria-current]{background:var(--bg);color:var(--ink)}
+#msg{background:#ffb000;color:#1d1400;font-weight:600}#msg p{padding-block:10px}
+main{padding-block:32px 72px}
+</style>
+<header><div class="w"><div class="top"><div class="brand">TRIMM risk control</div><select id="proj" aria-label="Project"></select><button id="projEdit">Projects</button></div>
+<nav id="nav" aria-label="Sections"></nav></div></header>
+<div id="msg" hidden role="status"><p class="w"></p></div>
+<style>
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:24px}.head p{color:var(--soft);max-width:65ch;margin-top:6px}.acts{display:flex;flex-wrap:wrap;gap:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-bottom:36px}.kpi div{background:var(--bg);padding:16px 16px 16px 0}.kpi div+div{padding-left:16px}.kpi b{display:block;font-size:clamp(24px,3vw,36px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpi span{color:var(--soft);font-size:15px}
+section{margin-bottom:44px}section>h2{margin-bottom:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 56px;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;font-weight:500;background:none}.bar small{display:block;color:var(--soft);font-size:14px}.bar:hover{background:var(--panel)}
+.trk{height:22px;position:relative;background:var(--panel)}.trk i{position:absolute;inset:0 auto 0 0}.trk .was{background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px);border-right:2px solid var(--soft)}
+.R{background:var(--rf)}.A{background:var(--af)}.G{background:var(--gf)}.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.key{color:var(--soft);font-size:14px;margin:10px 0 0}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}tr[data-open]{cursor:pointer}tr[data-open]:hover td{background:var(--panel)}td.num,th.num{text-align:right}
+td button.lnk{all:unset;cursor:pointer;font-weight:600}td button.lnk:focus-visible{outline:3px solid var(--af)}td small{display:block;color:var(--soft);font-size:14px}
+.pill{display:inline-block;border-radius:6px;padding:2px 9px;font-weight:700;font-size:15px;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}.pill.A{color:#241700}.pill.G{background:#0f7f3d}.pill.N{background:var(--panel);color:var(--ink)}
+.flt{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.empty{background:var(--panel);padding:40px 24px;text-align:center}.empty p{color:var(--soft);margin:6px auto 16px;max-width:52ch}
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#050a20b3}
+.dh{padding:18px 22px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center;position:sticky;top:0;z-index:1}.dh button{background:transparent;color:#fff;border-color:#8b9ac8}
+.db{padding:20px 22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.db label{font-weight:600;font-size:15px}.db label small{display:block;font-weight:400;color:var(--soft);font-size:14px;min-height:1.4em;margin-top:4px}.db label>:is(input,select,textarea){margin-top:4px;font-weight:400}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:1/-1}.db h3{grid-column:1/-1;font-size:17px;border-top:1px solid var(--line);padding-top:14px}.note{background:var(--panel);padding:12px 14px}.err{color:var(--red);font-weight:600}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg)}.df .bad{margin-right:auto}
+.guide{padding:20px 22px}.guide h3{margin:22px 0 4px}.guide h3:first-child{margin-top:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1330;color:#fff;border-radius:10px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);z-index:5}#toast[hidden]{display:none}#toast button{background:#fff;color:#0d1330;border:0}
+@media(max-width:800px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:nth-child(3){padding-left:0}.flt{grid-template-columns:1fr 1fr}.flt input{grid-column:1/-1}.stack thead{display:none}.stack,.stack tbody{display:block}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack td.num{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+@media(max-width:600px){.kpi b{font-size:21px}.bar{grid-template-columns:minmax(0,1fr) 52px}.bar .trk{grid-column:1/-1;order:3;height:14px}.c2,.c3,.c4{grid-column:1/-1}.c2.t{grid-column:span 2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script>
+<main class="w" id="main"><p>Opening your records…</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" hidden role="status"><span></span><button>Undo</button></div>
+<script>{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COLS=['projects','risks','materials','ledger','rework'],D=Object.fromEntries(COLS.map(c=>[c,[]]));
+const TABS={dashboard:'Dashboard',risks:'Risk register',materials:'Materials',ledger:'Site ledger',rework:'Rework costs'};
+const AREAS={'Sub-structure':'SUB','Superstructure':'SUP','Technical':'TECH','Administration':'ADMIN','Logistics':'LOG'};
+const GUIDE={
+ s:['Severity','How much does this failure hurt the project?',[[10,'Hazardous','Life safety risk, structural collapse, or total legal shutdown'],[8,'Major','Major rework, such as re-pouring a slab. Massive cost or time overrun'],[5,'Moderate','Significant delay (1 week or more), requires specialized repair'],[3,'Minor','Small rework needed. Does not affect structural integrity'],[1,'None','No noticeable effect. Aesthetic only']]],
+ o:['Occurrence','How often does this specific cause happen?',[[10,'Certain','Happens on almost every project or phase'],[7,'High','Recurring issue with specific subcontractors or materials'],[4,'Occasional','Happens once or twice per project'],[2,'Low','Rarely seen in Grade One construction'],[1,'Remote','Unlikely to ever occur']]],
+ d:['Detection','How likely are we to catch it before it is too late?',[[10,'Impossible','Failure is buried or covered, such as plumbing in a poured slab'],[8,'Hidden','Requires destructive testing or specialized gauges to find'],[5,'Medium','Visible only to a trained eye during a formal inspection'],[3,'Visible','Obvious to a foreman during a casual walk-through'],[1,'Obvious','Failure is clear to anyone, such as missing material']]]};
+const means=(k,v)=>{v=+v;if(!v)return'';const g=GUIDE[k[k.length-1]][2],x=g.find(r=>r[0]===v);if(x)return x[1]+': '+x[2];const lo=g.find(r=>r[0]<v),hi=[...g].reverse().find(r=>r[0]>v);return`Between ${lo[1]} (${lo[0]}) and ${hi[1]} (${hi[0]})`};
+const S={tab:'dashboard',proj:'',q:'',area:'',status:'',band:'',form:null};
+let store=null,ready=false;
+const today=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const day=s=>{if(!s)return'';const[y,m,d]=s.split('-');return+d+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1]+' '+y};
+const shift=(s,n)=>{const[y,m,d]=s.split('-').map(Number),t=new Date(Date.UTC(y,m-1,d+n));return t.toISOString().slice(0,10)};
+const N=v=>(+v||0).toLocaleString('en-US',{maximumFractionDigits:2}),M=v=>'J$'+N(v);
+const rpn=(a,b,c)=>a&&b&&c?a*b*c:null,first=r=>rpn(r.s,r.o,r.d),rev=r=>rpn(r.rs,r.ro,r.rd),now=r=>rev(r)??first(r);
+const band=n=>n==null?'N':n>150?'R':n>80?'A':'G',pill=n=>`<span class="pill ${band(n)}">${n==null?'Not scored':n}</span>`;
+const mine=c=>D[c].filter(x=>!S.proj||x.project===S.proj),by=(c,id)=>D[c].find(x=>x.id===id);
+const pname=id=>by('projects',id)?.name||'';
+const reworkOf=id=>D.rework.filter(x=>x.riskId===id).reduce((t,x)=>t+(+x.labour||0)+(+x.material||0),0);
+function mat(m){const L=D.ledger.filter(l=>l.materialId===m.id),sum=k=>L.filter(l=>l.kind===k).reduce((t,l)=>t+(+l.qty||0),0),got=(+m.opening||0)+sum('in'),stock=got-sum('out');
+ const by=m.need?shift(m.need,-((+m.lead||0)+(+m.buffer||0))):'';let st,b;const t=today();
+ if(!m.req)[st,b]=['No quantity set','N'];else if(got>=m.req)[st,b]=['Received','G'];else if(got>0)[st,b]=['Partial, '+N(m.req-got)+' short','A'];else if(by&&t>by)[st,b]=['Order now','R'];else if(by&&t>=shift(by,-3))[st,b]=['Prepare P.O.','A'];else[st,b]=['On schedule','N'];
+ return{got,stock,by,st,b}}
+
+/* storage */
+const LS='trimm-risk-control';
+const local={save(c,o){const i=D[c].findIndex(x=>x.id===o.id);i<0?D[c].push(o):D[c][i]=o;this.put()},del(c,id){D[c]=D[c].filter(x=>x.id!==id);this.put()},put(){localStorage.setItem(LS,JSON.stringify(D));draw()}};
+const say=t=>{$('#msg').hidden=!t;$('#msg p').textContent=t||''};
+const fail=e=>say(e?.code==='quota_exceeded'?'Storage is full, so that change was not saved. Delete old records and try again.':'That change was not saved. Check your connection and try again.');
+async function save(c,o){if(!store){say('Records are not connected yet, so nothing can be saved. Try again in a moment.');throw 0}try{const{id,...b}=o;await store.save(c,o,b);if(store!==disk)say('')}catch(e){fail(e);throw e}}
+async function del(c,id){try{await store.del(c,id)}catch(e){fail(e);throw e}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const desk=window.trimmDesktop;
+const disk={async write(d){const r=await desk.save(d);if(!r?.ok)throw 0;Object.assign(D,d);draw();say(r.backup===false?'Saved, but the backup copy in Documents could not be written.':'')},save(c,o){return this.write({...D,[c]:[...D[c].filter(x=>x.id!==o.id),o]})},del(c,id){return this.write({...D,[c]:D[c].filter(x=>x.id!==id)})}};
+async function restore(){const r=await desk.restore();if(r.canceled)return;if(r.error)return toast('That file is not a TRIMM backup.');ask('Restore this backup?',`It holds ${r.data.projects.length} projects and ${r.data.risks.length} risks, and replaces everything in the program now.`,'Restore',async()=>{try{await disk.write(r.data);toast('Backup restored')}catch(e){fail(e)}shut()})}
+async function open(){
+ if(desk){const r=await desk.load();if(r.data)Object.assign(D,r.data);store=disk;ready=true;draw();return say(r.note||'')}
+ if(!window.claude?.use){try{Object.assign(D,JSON.parse(localStorage.getItem(LS)||'{}'));store=local}catch{say('This browser is blocking storage, so changes cannot be saved.')}ready=true;return draw()}
+ const late=setTimeout(()=>say('Your records are taking a while to load. They will appear when the connection answers.'),10000);
+ const db=await claude.use('db');if(!db){clearTimeout(late);ready=true;say('Records can’t be opened here. Sign in to Claude and open this page again.');return draw()}
+ const got={};
+ for(const c of COLS)db.collection(c).onSnapshot(s=>{D[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache)got[c]=1;if(COLS.every(k=>got[k])){if(!ready){clearTimeout(late);say('');store={save:(c,o,b)=>db.doc(c+'/'+o.id).set(b),del:(c,id)=>db.doc(c+'/'+id).delete()}}ready=true}if(ready)draw()},()=>{clearTimeout(late);say('The connection to your records was lost. Reopen the page to continue.')})}
+
+/* views */
+const cap=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+const head=(t,p,a='')=>`<div class="head"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div><div class="acts">${a}</div></div>`;
+const add=(k,t)=>`<button class="go" data-new="${k}">${t}</button>`;
+const none=(t,p,b='')=>`<div class="empty"><h2>${t}</h2><p>${p}</p>${b}</div>`;
+const tbl=(h,rows)=>`<table class="stack"><thead><tr>${h.map(x=>x[0]==='#'?`<th class="num">${x.slice(1)}</th>`:`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+const tr=(k,x,cells)=>`<tr data-open="${k}:${esc(x.id)}">${cells.map(c=>c?.n!==undefined?`<td class="num">${c.n}</td>`:`<td>${c??''}</td>`).join('')}</tr>`;
+const lnk=t=>`<button class="lnk">${esc(t)}</button>`;
+const V={
+dashboard(){const R=mine('risks'),O=R.filter(r=>r.status!=='Closed'),sc=O.filter(r=>now(r)!=null).sort((a,b)=>now(b)-now(a)),red=sc.filter(r=>now(r)>150).length,mats=mine('materials').map(m=>[m,mat(m)]),al=mats.filter(([,x])=>'RA'.includes(x.b)).sort((a,b)=>b[1].b.localeCompare(a[1].b)),rw=mine('rework').reduce((t,x)=>t+(+x.labour||0)+(+x.material||0),0);
+ if(!R.length&&!mats.length&&!rw)return head(S.proj?esc(pname(S.proj)):'Nothing recorded yet','')+none('Start with a risk','Record what could go wrong, score it, and the dashboard ranks it for you.',add('risks','Add a risk'));
+ const max=Math.max(1,...sc.map(r=>Math.max(first(r)||0,now(r)))),areas=[...new Set(R.map(r=>r.area))];
+ const P=D.projects;
+ return head(red?`${red} open ${red>1?'risks need':'risk needs'} action`:'No open risk is in the red',S.proj?esc(pname(S.proj)):'All projects',`<button data-guide>Scoring guide</button><button data-xls>Export to Excel</button>`)
+ +`<div class="kpi"><div><b>${sc.length?Math.round(sc.reduce((t,r)=>t+now(r),0)/sc.length):0}</b><span>average RPN, open risks</span></div><div><b>${O.length}</b><span>open risks of ${R.length}</span></div><div><b>${mats.filter(([,x])=>x.st==='Order now').length}</b><span>materials to order now</span></div><div><b>${M(rw)}</b><span>rework cost (CoPQ)</span></div></div>`
+ +(sc.length?`<section><h2>Highest open risks</h2>${sc.slice(0,10).map(r=>`<button class="bar" data-open="risks:${esc(r.id)}"><span>${esc(r.title)}<small>${esc(r.code)}${S.proj||P.length<2?'':', '+esc(pname(r.project))}</small></span><span class="trk">${rev(r)!=null?`<i class="was" style="width:${first(r)/max*100}%"></i>`:''}<i class="${band(now(r))}" style="width:${now(r)/max*100}%"></i></span><span class="num">${now(r)}</span></button>`).join('')}<p class="key">Red is above 150, amber is 81 to 150, green is 80 or less. Hatching shows the score before action was taken.</p></section>`:'')
+ +(areas.length?`<section><h2>Top risk in each area</h2>${tbl(['Area','Risk','RPN','Action','Owner','Status'],areas.map(a=>{const A=R.filter(r=>r.area===a),o=A.filter(r=>r.status!=='Closed'),r=(o.length?o:A).sort((x,y)=>(now(y)??-1)-(now(x)??-1))[0];return tr('risks',r,[esc(a),lnk(r.title)+`<small>${esc(r.code)}</small>`,pill(now(r)),esc(r.action),esc(r.owner)||'Not assigned',esc(r.status)])}))}</section>`:'')
+ +(al.length?`<section><h2>Procurement alerts</h2>${tbl(['Material','Status','Order by','Needed on site'],al.map(([m,x])=>tr('materials',m,[lnk(m.name),`<span class="pill ${x.b}">${x.st}</span>`,day(x.by),day(m.need)])))}</section>`:'')
+ +(!S.proj&&P.length>1?`<section><h2>Projects</h2>${tbl(['Project','#Open risks','#Highest RPN','#Rework cost'],P.map(p=>{const o=D.risks.filter(r=>r.project===p.id&&r.status!=='Closed');return`<tr><td>${esc(p.name)}</td><td class="num">${o.length}</td><td class="num">${Math.max(0,...o.map(r=>now(r)||0))}</td><td class="num">${M(D.rework.filter(x=>x.project===p.id).reduce((t,x)=>t+(+x.labour||0)+(+x.material||0),0))}</td></tr>`}))}</section>`:'')},
+risks(){const R=mine('risks'),ar=[...new Set(R.map(r=>r.area))],op=(v,l,c)=>`<option value="${esc(v)}"${v===c?' selected':''}>${esc(l)}</option>`;
+ return head('Risk register','',`<button data-guide>Scoring guide</button>`+add('risks','Add a risk'))+(R.length?`<div class="flt"><input id="q" type="search" placeholder="Search risks" aria-label="Search risks" value="${esc(S.q)}"><select id="area" aria-label="Area">${op('','All areas',S.area)+ar.map(a=>op(a,a,S.area)).join('')}</select><select id="status" aria-label="Status">${op('','Open and closed',S.status)+op('Open','Open',S.status)+op('Closed','Closed',S.status)}</select><select id="band" aria-label="Score">${op('','Any score',S.band)+op('R','Red, above 150',S.band)+op('A','Amber, 81 to 150',S.band)+op('G','Green, 80 or less',S.band)+op('C','Score to check',S.band)}</select></div><div id="list">${V.list()}</div>`:none('No risks yet','Add the first thing that could go wrong on this project.'))},
+list(){const q=S.q.toLowerCase(),R=mine('risks').filter(r=>(!S.area||r.area===S.area)&&(!S.status||r.status===S.status)&&(!S.band||(S.band==='C'?r.check:band(now(r))===S.band))&&(!q||[r.code,r.step,r.title,r.action,r.owner].join(' ').toLowerCase().includes(q))).sort((a,b)=>(now(b)??-1)-(now(a)??-1));
+ return R.length?tbl(['Risk','Area','First RPN','Revised RPN','#Improved','Action','Owner','Status'],R.map(r=>{const f=first(r),v=rev(r);return tr('risks',r,[lnk(r.title)+`<small>${esc(r.code)}${r.step?', '+esc(r.step):''}${r.check?', check score':''}</small>`,esc(r.area),pill(f),v==null?'':pill(v),{n:v!=null&&f?Math.round((f-v)/f*100)+'%':''},esc(r.action),esc(r.owner),esc(r.status)+(r.updated?`<small>${day(r.updated)}</small>`:'')])})):none('No risks match','Clear the search or change the filters.')},
+materials(){const A=mine('materials'),g=[...new Set(A.map(m=>m.group||'General'))];return head('Materials','',add('materials','Add a material'))+(A.length?g.map(k=>`<section><h2>${esc(k)}</h2>${tbl(['Material','Status','Order by','Needed on site','#Required','#Received','#In stock'],A.filter(m=>(m.group||'General')===k).sort((a,b)=>(a.need||'9').localeCompare(b.need||'9')).map(m=>{const x=mat(m);return tr('materials',m,[lnk(m.name)+`<small>${esc(m.unit)}</small>`,`<span class="pill ${x.b}">${x.st}</span>`,day(x.by),day(m.need),{n:N(m.req)},{n:N(x.got)},{n:N(x.stock)}])}))}</section>`).join(''):none('No materials yet','Add a material with its lead time and the date you need it. The order date is worked out for you.'))},
+ledger(){const A=mine('ledger').sort((a,b)=>(b.date||'').localeCompare(a.date||'')),K={in:'Delivery in',out:'Site out',work:'Work record'};return head('Site ledger','',add('ledger','Add an entry'))+(A.length?tbl(['Date','Item','Type','#Quantity','Work type','Equipment'],A.map(l=>tr('ledger',l,[day(l.date),lnk(by('materials',l.materialId)?.name||l.item||'Untitled'),K[l.kind]||'',{n:N(l.qty)+' '+esc(by('materials',l.materialId)?.unit||l.unit||'')},esc(l.work),esc(l.equipment)]))):none('No entries yet','Record deliveries, material leaving the store and daily work here. Deliveries update your materials.'))},
+rework(){const A=mine('rework').sort((a,b)=>(b.start||'').localeCompare(a.start||'')),t=A.reduce((t,x)=>t+(+x.labour||0)+(+x.material||0),0);return head('Rework costs',A.length?`${M(t)} spent correcting work so far`:'',add('rework','Add rework'))+(A.length?tbl(['Incident','Dates','Trade or sub-contractor','#Labour','#Material','#Total','Root cause','Linked risk'],A.map(x=>tr('rework',x,[lnk(x.incident),day(x.start)+(x.end?' to '+day(x.end):''),esc(x.contractor),{n:M(x.labour)},{n:M(x.material)},{n:`<b>${M((+x.labour||0)+(+x.material||0))}</b>`},esc(x.cause),esc(by('risks',x.riskId)?.code)]))):none('No rework recorded','When work has to be redone, record what it cost and link it to the risk that caused it.'))}};
+function draw(){$('#nav').innerHTML=Object.entries(TABS).map(([k,t])=>`<a href="#${k}"${S.tab===k?' aria-current="page"':''}>${t}</a>`).join('');
+ if(S.proj&&ready&&!by('projects',S.proj))S.proj='';
+ $('#proj').innerHTML='<option value="">All projects</option>'+[...D.projects].sort((a,b)=>cap(a.name,b.name)).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('#proj').value=S.proj;
+ if(!ready)return;
+ if(S.tab==='risks'&&['q','area','status','band'].includes(document.activeElement?.id)&&$('#list')){$('#list').innerHTML=V.list();return}
+ $('#main').innerHTML=!D.projects.length?none('Create your first project','Every risk, material and rework cost belongs to a project.',add('projects','Add a project')):V[S.tab]()}
+
+/* forms: [key,label,type,width,extra] */
+const F={
+projects:{one:'project',f:()=>[['name','Project name','text',6,{req:1}]]},
+risks:{one:'risk',f:v=>[['project','Project','project',3],['area','Area','list',3,{req:1,opts:[...new Set([...Object.keys(AREAS),...D.risks.map(r=>r.area)])]}],['title','What could go wrong','area',6,{req:1}],['step','Process step','text',3],['code','ID (left blank, it is numbered for you)','text',3],['h','Score now'],['s','Severity','score',2],['o','Occurrence','score',2],['d','Detection','score',2],['rp'],['action','Recommended action','area',6],['owner','Owner','text',3],['status','Status','select',3,{opts:[['Open','Open'],['Closed','Closed']]}],['h','Score after action'],['rs','Severity','score',2],['ro','Occurrence','score',2],['rd','Detection','score',2],['rp2'],['note','Notes','area',6]]},
+materials:{one:'material',f:()=>[['project','Project','project',3],['group','Group','list',3,{opts:[...new Set(['General','Lumber','Steel',...D.materials.map(m=>m.group)].filter(Boolean))]}],['name','Material','text',4,{req:1}],['unit','Unit','text',2],['req','Quantity required','number',2],['lead','Lead time (days)','number',2],['buffer','Buffer (days)','number',2],['need','Needed on site','date',3],['opening','Received before using the ledger','number',3]]},
+ledger:{one:'entry',f:v=>[['project','Project','project',3],['date','Date','date',3],['kind','Type','select',3,{opts:[['in','Delivery in'],['out','Site out'],['work','Work record']]}],['materialId','Material','select',3,{opts:[['','Not a planned material'],...D.materials.filter(m=>m.project===v.project).map(m=>[m.id,m.name])]}],['item','Item (if not a planned material)','text',6],['qty','Quantity','number',3],['unit','Unit','text',3],['work','Work type','text',3],['equipment','Equipment','text',3],['note','Notes','area',6]]},
+rework:{one:'rework',f:v=>[['project','Project','project',3],['contractor','Trade or sub-contractor','text',3],['incident','Incident','text',6,{req:1}],['start','Start date','date',3],['end','End date','date',3],['labour','Labour cost (J$)','number',3],['material','Material cost (J$)','number',3],['cause','Root cause','area',6],['riskId','Risk that caused it','select',6,{opts:[['','Not linked'],...D.risks.filter(r=>r.project===v.project).sort((a,b)=>cap(a.code,b.code)).map(r=>[r.id,r.code+': '+r.title])]}]]}};
+function field([k,l,t,w,x={}],v){if(k==='h')return`<h3>${l}</h3>`;if(k==='rp'||k==='rp2')return`<p class="c6" id="${k}"></p>`;
+ const id=`id="f-${k}" name="${k}"${x.req?' required':''}`,val=v[k]??'',o=(a)=>a.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(val)?' selected':''}>${esc(b)}</option>`).join('');let c;
+ if(t==='area')c=`<textarea ${id} rows="2">${esc(val)}</textarea>`;
+ else if(t==='select')c=`<select ${id}>${o(x.opts)}</select>`;
+ else if(t==='project')c=`<select ${id}>${o(D.projects.map(p=>[p.id,p.name]))}</select>`;
+ else if(t==='score')c=`<select ${id} data-score>${o([['','Not set'],...Array.from({length:10},(_,i)=>[i+1,i+1])])}</select><small>${esc(means(k,val))}</small>`;
+ else if(t==='list')c=`<input ${id} list="l-${k}" value="${esc(val)}" autocomplete="off"><datalist id="l-${k}">${x.opts.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>`;
+ else c=`<input ${id} type="${t}"${t==='number'?' step="any" min="0" inputmode="decimal"':''} value="${esc(val)}">`;
+ return`<label class="c${w}${t==='score'?' t':''}">${l}${c}</label>`}
+function form(kind,id,vals){const old=id&&by(kind,id),v=vals||(old?{...old}:{project:S.proj||D.projects[0]?.id,...(kind==='risks'?{status:'Open'}:kind==='ledger'?{date:today(),kind:'in'}:{})});S.form={kind,id,vals:v};
+ const extra=kind==='risks'&&old?(old.check?`<div class="note c6"><b>Check this score.</b> ${esc(old.checkNote||'')} Saving marks it as checked.</div>`:'')+(reworkOf(id)?`<div class="note c6">Linked rework has cost ${M(reworkOf(id))}.</div>`:''):'';
+ $('#dlg').innerHTML=`<form id="frm" novalidate><div class="dh"><h2>${old?'Edit':'Add'} ${F[kind].one}</h2><button type="button" data-close>Close</button></div><div class="db">${extra}${F[kind].f(v).map(f=>field(f,v)).join('')}<p class="err c6" id="ferr" hidden></p></div><div class="df">${old?'<button type="button" class="bad" data-del>Delete</button>':''}<button type="button" data-close>Cancel</button><button class="go">Save</button></div></form>`;
+ live();if(!$('#dlg').open)$('#dlg').showModal()}
+const read=()=>{const v={...S.form.vals};for(const e of $('#frm').elements)if(e.name)v[e.name]=(e.type==='number'||'score'in e.dataset)?(e.value===''?null:+e.value):e.value.trim();return v};
+function live(){if(S.form?.kind!=='risks')return;const v=read(),f=first(v),n=rev(v);$('#rp').innerHTML='Risk priority number '+pill(f);$('#rp2').innerHTML=n==null?'Set all three to work out the revised number.':'Revised number '+pill(n)+(f?` ${Math.round((f-n)/f*100)}% improvement`:'')}
+const shut=()=>{S.form=null;$('#dlg').close()};
+let undo=null,tt;const toast=(t,u)=>{undo=u;$('#toast span').textContent=t;$('#toast button').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,8000)};
+function ask(t,p,b,fn){S.form=null;$('#dlg').innerHTML=`<div class="dh"><h2>${esc(t)}</h2></div><div class="db"><p class="c6">${esc(p)}</p></div><div class="df"><button data-close>Cancel</button><button class="go" id="yes">${b}</button></div>`;$('#yes').onclick=fn;if(!$('#dlg').open)$('#dlg').showModal()}
+function projects(){S.form=null;$('#dlg').innerHTML=`<div class="dh"><h2>Projects</h2><button data-close>Close</button></div><div class="guide">${D.projects.length?tbl(['Project','#Risks'],[...D.projects].sort((a,b)=>cap(a.name,b.name)).map(p=>tr('projects',p,[lnk(p.name),{n:D.risks.filter(r=>r.project===p.id).length}]))):''}<p style="margin-top:16px">${add('projects','Add a project')}${desk?' <button data-restore>Restore a backup</button>':''}</p></div>`;$('#dlg').showModal()}
+function guide(){S.form=null;$('#dlg').innerHTML=`<div class="dh"><h2>Scoring guide</h2><button data-close>Close</button></div><div class="guide"><p>Risk priority number (RPN) = severity × occurrence × detection, out of 1,000. Above 150 is red, 81 to 150 is amber.</p>${Object.values(GUIDE).map(([n,q,r])=>`<h3>${n}</h3><p>${q}</p><table>${r.map(x=>`<tr><td class="num" style="width:44px">${x[0]}</td><td><b>${x[1]}</b><small>${x[2]}</small></td></tr>`).join('')}</table>`).join('')}</div>`;$('#dlg').showModal()}
+async function submit(){const{kind,id}=S.form,v=read(),miss=F[kind].f(v).find(f=>f[4]?.req&&!v[f[0]]),er=t=>{$('#ferr').hidden=false;$('#ferr').textContent=t;$('#ferr').scrollIntoView({block:'nearest'})};
+ if(miss){$('#f-'+miss[0]).focus();return er(`Fill in “${miss[1]}” first.`)}
+ if(kind==='ledger'){if(v.kind!=='work'&&!v.materialId&&!v.item||!v.materialId&&!v.item)return er('Choose a material or type the item.');if(v.materialId&&by('materials',v.materialId)?.project!==v.project)v.materialId=''}
+ if(kind==='rework'&&v.end&&v.start&&v.end<v.start)return er('The end date is before the start date.');
+ if(kind==='rework'&&v.riskId&&by('risks',v.riskId)?.project!==v.project)v.riskId='';
+ if(kind==='risks'){v.updated=today();v.check=false;if(!v.code){const p=AREAS[v.area]||v.area.replace(/[^a-z]/gi,'').slice(0,4).toUpperCase()||'RISK';v.code=p+' '+(1+Math.max(0,...D.risks.filter(r=>r.project===v.project&&r.code?.startsWith(p+' ')).map(r=>+r.code.slice(p.length+1)||0)))}}
+ v.id=id||uid();const b=$('#frm .go');b.disabled=true;try{await save(kind,v);if(kind==='projects'&&!id)S.proj=v.id;if(kind==='risks'&&!id)S.q=S.area=S.status=S.band='';shut();draw();toast('Saved')}catch{b.disabled=false;er('Not saved. Your entries are still here, so try again.')}}
+async function remove(){const{kind,id}=S.form,o={...by(kind,id)};
+ if(kind==='projects'){const k=COLS.slice(1).flatMap(c=>D[c].filter(x=>x.project===id).map(x=>[c,x.id]));return ask('Delete '+o.name+'?',`This also deletes its ${k.length} records. It cannot be undone.`,'Delete project',async()=>{$('#yes').disabled=true;try{for(const[c,i]of k)await del(c,i);await del('projects',id);S.proj='';toast('Project deleted')}catch{}shut();draw()})}
+ try{await del(kind,id);shut();draw();toast('Deleted',()=>save(kind,o))}catch{shut()}}
+/* Excel */
+async function excel(){toast('Preparing the workbook…');try{if(!window.XLSX)await new Promise(async(y,n)=>{const s=document.createElement('script');s.src=desk?await desk.xlsx():'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=y;s.onerror=n;document.head.append(s)});
+ const W=XLSX.utils.book_new(),sh=(n,r)=>{const w=XLSX.utils.json_to_sheet(r.length?r:[{'No records':''}]);w['!cols']=Object.keys(r[0]||{a:1}).map(k=>({wch:Math.min(50,Math.max(k.length,...r.map(x=>String(x[k]??'').length))+2)}));XLSX.utils.book_append_sheet(W,w,n)};
+ sh('Risk register',mine('risks').sort((a,b)=>(now(b)??-1)-(now(a)??-1)).map(r=>({Project:pname(r.project),ID:r.code,Area:r.area,'Process step':r.step,'Failure mode':r.title,Severity:r.s,Occurrence:r.o,Detection:r.d,RPN:first(r),Action:r.action,'Revised severity':r.rs,'Revised occurrence':r.ro,'Revised detection':r.rd,'Revised RPN':rev(r),'Improvement %':rev(r)!=null&&first(r)?Math.round((first(r)-rev(r))/first(r)*100):null,Owner:r.owner,Status:r.status,Updated:r.updated,Notes:r.note})));
+ sh('Materials',mine('materials').map(m=>{const x=mat(m);return{Project:pname(m.project),Group:m.group,Material:m.name,Unit:m.unit,Required:m.req,'Lead time (days)':m.lead,'Buffer (days)':m.buffer,'Needed on site':m.need,'Order by':x.by,Received:x.got,'In stock':x.stock,Status:x.st}}));
+ sh('Site ledger',mine('ledger').map(l=>({Project:pname(l.project),Date:l.date,Item:by('materials',l.materialId)?.name||l.item,Type:{in:'Delivery in',out:'Site out',work:'Work record'}[l.kind],Quantity:l.qty,Unit:by('materials',l.materialId)?.unit||l.unit,'Work type':l.work,Equipment:l.equipment,Notes:l.note})));
+ sh('Rework costs',mine('rework').map(x=>({Project:pname(x.project),Start:x.start,End:x.end,Incident:x.incident,'Trade or sub-contractor':x.contractor,'Labour cost':x.labour,'Material cost':x.material,'Total CoPQ':(+x.labour||0)+(+x.material||0),'Root cause':x.cause,'Linked risk':by('risks',x.riskId)?.code})));
+ const data=new Blob([XLSX.write(W,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),filename='TRIMM risk control.xlsx';
+ if(window.claude?.use){const d=await claude.use('downloads');if(!d)return toast('Downloads are not available here.');try{await d.save({filename,data});toast('Workbook saved')}catch{toast('The download was cancelled.')}}else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();toast('Workbook saved')}}catch{toast('The workbook could not be made. Check your connection and try again.')}}
+/* events */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-new],[data-open],[data-close],[data-del],[data-guide],[data-xls],[data-restore]');if(!t)return;const d=t.dataset;
+ if('new'in d)form(d.new);else if('open'in d)form(...d.open.split(':'));else if('close'in d)shut();else if('del'in d)remove();else if('guide'in d)guide();else if('restore'in d)restore();else excel()});
+document.addEventListener('submit',e=>{e.preventDefault();submit()});
+$('#dlg').addEventListener('cancel',()=>S.form=null);
+$('#dlg').addEventListener('input',e=>{if('score'in e.target.dataset){e.target.nextElementSibling.textContent=means(e.target.name,e.target.value);live()}});
+$('#dlg').addEventListener('change',e=>{if(e.target.name==='project'&&['ledger','rework'].includes(S.form?.kind))form(S.form.kind,S.form.id,read())});
+$('#main').addEventListener('input',e=>{if(['q','area','status','band'].includes(e.target.id)){S[e.target.id]=e.target.value;$('#list').innerHTML=V.list()}});
+$('#proj').onchange=e=>{S.proj=e.target.value;S.area='';draw()};$('#projEdit').onclick=projects;
+$('#toast button').onclick=()=>{const u=undo;$('#toast').hidden=true;u?.().then(draw,()=>{})};
+const route=()=>{const h=location.hash.slice(1);S.tab=TABS[h]?h:'dashboard';if(ready)scrollTo(0,0);draw()};addEventListener('hashchange',route);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,form:S.form&&$('#frm')?{...S.form,vals:read()}:null}));
+const start=d=>{const f=d?.form;if(d)Object.assign(S,d,{form:null});route();open().catch(()=>say('Your records could not be opened. Reopen the page to try again.'));if(f){const w=setInterval(()=>{if(ready){clearInterval(w);form(f.kind,f.id,f.vals)}},200)}};
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

@@ -1,0 +1,32 @@
+{
+  "name": "trimm-desktop",
+  "productName": "TRIMM Risk Control",
+  "version": "1.0.0",
+  "description": "TRIMM risk control — Windows desktop app",
+  "main": "main.js",
+  "author": "TRIMM Risk Control",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.trimm.riskcontrol",
+    "productName": "TRIMM Risk Control",
+    "files": ["main.js", "preload.js", "records.js", "updater.js", "app/**/*"],
+    "directories": { "output": "dist" },
+    "win": {
+      "icon": "app/icons/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "TRIMM-Setup.exe" },
+    "portable": { "artifactName": "TRIMM-portable.exe" }
+  }
+}
